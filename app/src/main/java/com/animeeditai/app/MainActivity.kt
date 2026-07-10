@@ -15,13 +15,20 @@ import com.animeeditai.app.ui.screens.ImportMediaScreen
 import com.animeeditai.app.ui.screens.PromptGenerateScreen
 import com.animeeditai.app.ui.screens.TimelineScreen
 import com.animeeditai.app.ui.theme.AnimeEditDarkColorScheme
+import com.animeeditai.app.ui.theme.AnimeEditShapes
+import com.animeeditai.app.ui.theme.AnimeEditTypography
+import com.animeeditai.app.ui.theme.Ink
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme(colorScheme = AnimeEditDarkColorScheme) {
-                Surface {
+            MaterialTheme(
+                colorScheme = AnimeEditDarkColorScheme,
+                typography = AnimeEditTypography,
+                shapes = AnimeEditShapes
+            ) {
+                Surface(color = Ink) {
                     val navController = rememberNavController()
                     NavHost(navController = navController, startDestination = Routes.HOME) {
                         composable(Routes.HOME) { HomeScreen(navController) }

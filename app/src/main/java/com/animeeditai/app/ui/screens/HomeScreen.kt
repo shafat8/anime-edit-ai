@@ -2,33 +2,61 @@ package com.animeeditai.app.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import com.animeeditai.app.state.ProjectState
+import com.animeeditai.app.ui.components.ImpactButton
+import com.animeeditai.app.ui.components.WaveformDivider
 import com.animeeditai.app.ui.nav.Routes
+import com.animeeditai.app.ui.theme.Cyan
+import com.animeeditai.app.ui.theme.TextSecondary
 
-/**
- * Landing screen. Real version will list recent projects (via storage
- * module) above the primary "New Project" action; kept minimal here since
- * the Project Manager is a later build step.
- */
 @Composable
 fun HomeScreen(navController: NavHostController) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(PaddingValues(24.dp)),
+            .padding(horizontal = 28.dp),
         verticalArrangement = Arrangement.Center
     ) {
-        Text(text = "Anime Edit AI")
-        Button(onClick = { navController.navigate(Routes.IMPORT) }) {
-            Text("New Project")
-        }
+        Icon(
+            imageVector = Icons.Filled.AutoAwesome,
+            contentDescription = null,
+            tint = Cyan,
+            modifier = Modifier.height(28.dp)
+        )
+        Spacer(Modifier.height(16.dp))
+        Text(
+            text = "Anime Edit AI",
+            style = MaterialTheme.typography.displayLarge
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(
+            text = "Drop in clips and a song. Get a beat-synced edit back.",
+            style = MaterialTheme.typography.bodyLarge,
+            color = TextSecondary
+        )
+        Spacer(Modifier.height(24.dp))
+        WaveformDivider(seed = 1)
+        Spacer(Modifier.height(32.dp))
+        ImpactButton(
+            text = "New Project",
+            onClick = {
+                ProjectState.reset()
+                navController.navigate(Routes.IMPORT)
+            }
+        )
     }
 }
